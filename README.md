@@ -1,6 +1,6 @@
 # AI Meeting
 
-Trợ lý cuộc họp Zoom dành cho người nói tiếng Việt. App chuyển lời nói thành chữ ngay trên máy, báo khi có người gọi tên và xuất ghi chú Markdown. Tắt AI nếu bạn chỉ cần bản ghi cục bộ và cảnh báo từ khóa.
+Trợ lý cuộc họp Zoom dành cho người nói tiếng Việt. App chuyển lời nói thành chữ ngay trên máy, báo khi có người gọi tên và xuất ghi chú Markdown. 
 
 **[Tải bản thử nghiệm v0.2.0-beta.1](https://github.com/minhkhang1008/AI-Meeting/releases/tag/v0.2.0-beta.1)** · [Thay đổi](CHANGELOG.md) · [Báo lỗi](https://github.com/minhkhang1008/AI-Meeting/issues/new/choose)
 
@@ -9,9 +9,7 @@ Trợ lý cuộc họp Zoom dành cho người nói tiếng Việt. App chuyển
 | Windows 11 x64 | [Windows ZIP](https://github.com/minhkhang1008/AI-Meeting/releases/download/v0.2.0-beta.1/AI-Meeting-Windows-x64.zip) | [Cài đặt Windows](Windows/README.md) |
 | macOS 14.4 trở lên, chip Apple Silicon | [macOS ZIP](https://github.com/minhkhang1008/AI-Meeting/releases/download/v0.2.0-beta.1/AI-Meeting-macOS-arm64.zip) | [Cài đặt macOS](docs/macOS.md) |
 
-Tải gói ZIP đúng hệ điều hành ở bảng trên. Mục “Source code” do GitHub tạo tự động không phải là bộ cài. Có thể đối chiếu SHA-256 với [tệp kiểm tra](https://github.com/minhkhang1008/AI-Meeting/releases/download/v0.2.0-beta.1/SHA256SUMS.txt) bằng `Get-FileHash .\AI-Meeting-Windows-x64.zip` trong PowerShell hoặc `shasum -a 256 AI-Meeting-macOS-arm64.zip` trên Mac.
-
-> Bản thử nghiệm chưa có chứng chỉ ký phát hành. Windows có thể hiện SmartScreen, macOS có thể chặn ứng dụng chưa được Apple xác minh. Chỉ mở khi bạn tin cậy nguồn tải. Chưa kiểm thử trực tiếp phần thu âm và điều khiển Zoom trên máy Windows thật.
+> Bản thử nghiệm chưa có chứng chỉ ký phát hành nên Windows có thể hiện SmartScreen, macOS có thể chặn ứng dụng chưa được Apple xác minh.
 
 ## Dùng lần đầu
 
@@ -35,7 +33,7 @@ Hãy thử cảnh báo và người nhận trước buổi họp. **Gửi thử*
 
 ## Dữ liệu cuộc họp
 
-Chỉ sử dụng khi có sự đồng ý cần thiết. Âm thanh được xử lý trên máy. App không lưu tệp âm thanh và không thu trực tiếp mic của bạn. Bản ghi và ghi chú lưu dạng văn bản trong thư mục `AI Meeting Notes` của tài khoản người dùng theo mặc định. Khi bật AI, phần chữ liên quan được gửi tới Codex hoặc máy chủ API bạn cấu hình. Xem [quyền riêng tư và cách báo lỗi](SECURITY.md).
+Âm thanh được xử lý trên máy. App không lưu tệp âm thanh và không thu trực tiếp mic của bạn. Bản ghi và ghi chú lưu dạng văn bản trong thư mục `AI Meeting Notes` của tài khoản người dùng theo mặc định. Khi bật AI, phần chữ liên quan được gửi tới Codex hoặc máy chủ API bạn cấu hình. Xem [quyền riêng tư và cách báo lỗi](SECURITY.md).
 
 App độc lập với Zoom và OpenAI. Mô hình [Gipformer 1.5](https://huggingface.co/g-group-ai-lab/gipformer1.5-68M-rnnt) của G-Group AI Lab được giữ nguyên theo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). **Bản tải kèm mô hình chỉ dành cho mục đích phi thương mại.** Xem [thành phần bên thứ ba](THIRD_PARTY.md).
 
@@ -43,7 +41,7 @@ App độc lập với Zoom và OpenAI. Mô hình [Gipformer 1.5](https://huggin
 
 [![Desktop checks](https://github.com/minhkhang1008/AI-Meeting/actions/workflows/check.yml/badge.svg)](https://github.com/minhkhang1008/AI-Meeting/actions/workflows/check.yml)
 
-Mã nguồn được công khai để xem và kiểm tra. Dự án chưa công bố giấy phép riêng cho mã ứng dụng. Xem [thành phần bên thứ ba](THIRD_PARTY.md) để biết điều kiện sử dụng mô hình và thư viện.
+Mã nguồn được công khai để xem và kiểm tra. 
 
 Để tạo ZIP từ mã nguồn, cài .NET SDK 8 và Python 3.11+, chạy `python3 Windows/package.py` từ thư mục dự án. Script dùng lại model trên Mac hoặc tải theo danh sách SHA-256 trong `scripts/setup.sh`. Chạy `dotnet run --project Windows/Tests` để kiểm tra logic, thêm `-- <thư-mục-model>` để thử nhận dạng.
 
