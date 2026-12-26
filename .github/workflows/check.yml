@@ -1,0 +1,51 @@
+name: Desktop checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: github.repository == 'minhkhang1008/AI-Meeting'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project Windows/Tests -c Release
+      - run: dotnet publish Windows/AIMeeting.csproj -c Release --self-contained true -o dist/app
+      - name: Verify Windows startup
+        shell: pwsh
+        run: |
+          $app = Start-Process -FilePath .\dist\app\AIMeeting.exe -PassThru
+          try {
+            for ($i = 0; $i -lt 30; $i++) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+              if ($app.HasExited) { throw "Unexpected exit $($app.ExitCode)" }
+              if ($app.MainWindowTitle -like 'AI Meeting*Zoom*') { break }
+            }
+            if ($app.MainWindowTitle -notlike 'AI Meeting*Zoom*') { throw 'Main window missing' }
+          } finally {
+            if (!$app.HasExited) { Stop-Process -Id $app.Id }
+          }
+
+  macos:
+    if: github.repository == 'minhkhang1008/AI-Meeting'
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./scripts/setup.sh --zip
+      - run: swift run core-tests
+      - run: unzip -tq dist/AI-Meeting-macOS-arm64.zip

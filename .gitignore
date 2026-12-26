@@ -1,0 +1,39 @@
+# Build outputs
+.build/
+dist/
+DerivedData/
+*.app
+
+# Downloaded third-party binaries (fetched by scripts/setup.sh)
+vendor/
+
+# Swift Package Manager & Xcode
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+Package.resolved
+
+# macOS & editor
+.DS_Store
+*.swp
+*~
+.vscode/
+
+# Local config / logs / secrets
+.env
+.env.*
+*.log
+*.part
+
+Windows/**/bin/
+Windows/**/obj/
+
+# Local meeting data and speech fixtures
+*.aiff
+*.pcm
+*.wav
+config.json
+calendar.dat
+AI Meeting Notes/
+zoom-chat-layout.txt
